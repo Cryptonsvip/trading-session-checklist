@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Live Session Clock & Pre-Trade Checklist</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #0f172a; color: #f8fafc; max-width: 600px; margin: 40px auto; padding: 20px; }
+  .card { background: #1e293b; padding: 20px; border-radius: 10px; margin-bottom: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.3); }
+  h1, h2 { margin-top: 0; color: #38bdf8; }
+  .session { display: flex; justify-content: space-between; padding: 10px; border-bottom: 1px solid #334155; }
+  .active { color: #4ade80; font-weight: bold; }
+  .closed { color: #94a3b8; }
+  label { display: block; margin: 12px 0; font-size: 16px; cursor: pointer; }
+  input[type="checkbox"] { transform: scale(1.3); margin-right: 10px; }
+  .btn { display: inline-block; background: #0284c7; color: white; padding: 12px 20px; text-decoration: none; border-radius: 6px; font-weight: bold; margin-top: 10px; }
+  .status-box { margin-top: 15px; padding: 12px; border-radius: 6px; font-weight: bold; text-align: center; background: #334155; }
+</style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>🌍 Live Market Sessions (UTC)</h1>
+    <p id="utc-time" style="font-size: 18px; font-weight: bold;"></p>
+    <div id="sessions"></div>
+  </div>
+
+  <div class="card">
+    <h2>✅ Pre-Trade Execution Checklist</h2>
+    <label><input type="checkbox" class="chk"> Higher Timeframe Market Structure Confirmed (BOS)</label>
+    <label><input type="checkbox" class="chk"> Liquidity Sweep / Reversal Zone Identified</label>
+    <label><input type="checkbox" class="chk"> Active High-Volume Session (London or NY)</label>
+    <label><input type="checkbox" class="chk"> Risk Strictly Capped at 1% (0.01 lot / $100)</label>
+    <label><input type="checkbox" class="chk"> Hard Stop-Loss & Take-Profit Calculated</label>
+    <div id="trade-status" class="status-box">⚠️ Complete all checks before entering!</div>
+  </div>
+
+  <div class="card" style="text-align: center;">
+    <p>Want live reversal setups & daily market breakdowns?</p>
+    <a href="https://t.me/TradeWith_Shah" target="_blank" class="btn">Join Our Free Telegram Channel</a>
+  </div>
+
+<script>
+  function updateClock() {
+    const now = new Date();
+    const utcHour = now.getUTCHours();
+    document.getElementById('utc-time').innerText = "Current UTC Time: " + now.toUTCString().slice(17, 25);
+
+    const sessions = [
+      { name: "Asian Session (00:00 - 09:00 UTC)", open: utcHour >= 0 && utcHour < 9 },
+      { name: "London Session (07:00 - 16:00 UTC)", open: utcHour >= 7 && utcHour < 16 },
+      { name: "New York Session (12:00 - 21:00 UTC)", open: utcHour >= 12 && utcHour < 21 }
+    ];
+
+    document.getElementById('sessions').innerHTML = sessions.map(s =>
+      `<div class="session"><span>${s.name}</span><span class="${s.open ? 'active' : 'closed'}">${s.open ? '🟢 OPEN' : '🔴 CLOSED'}</span></div>`
+    ).join('');
+  }
+  setInterval(updateClock, 1000);
+  updateClock();
+
+  const checkboxes = document.querySelectorAll('.chk');
+  const statusBox = document.getElementById('trade-status');
+  checkboxes.forEach(chk => chk.addEventListener('change', () => {
+    const allChecked = Array.from(checkboxes).every(c => c.checked);
+    statusBox.innerText = allChecked ? "🚀 ALL SYSTEMS GO: Execute with 1% Risk!" : "⚠️ Complete all checks before entering!";
+    statusBox.style.background = allChecked ? "#166534" : "#334155";
+  }));
+</script>
+</body>
+</html>
