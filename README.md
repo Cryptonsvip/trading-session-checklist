@@ -2,8 +2,6 @@
 
 A free, browser-based utility built for Forex, Gold (XAUUSD), and Crypto traders to track high-volume market sessions in real time and enforce strict 1% risk discipline before entering any trade.
 
-👉 **[Launch Live Web App Here](https://github.io)** *(Replace with your GitHub Pages link)*
-
 ---
 
 ### 🚀 Join the Live Trading Community
@@ -17,11 +15,6 @@ Want to see how we apply these session windows and market structure rules in rea
 * **Interactive Pre-Trade Checklist:** Enforces institutional execution habits—confirming higher-timeframe market structure (BOS), liquidity sweeps, active sessions, and hard stop-loss/take-profit levels.
 * **Strict 1% Risk Discipline:** Built-in reminder to cap risk at 1% per setup to protect trading capital from emotional over-leveraging.
 * **Zero Setup Required:** Runs 100% in your web browser on desktop or mobile with zero downloads or API keys.
-
----
-
-### 📸 Preview
-*(Tip: Take a screenshot of your live website, edit this file, and drag-and-drop the screenshot right here!)*
 
 ---
 
